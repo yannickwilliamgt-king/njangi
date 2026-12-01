@@ -1,0 +1,11 @@
+{
+  "name": "njangi",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:api": "bun --filter @njangi/api dev",
+    "dev:web": "bun --filter @njangi/web dev",
+    "test": "bun --filter @njangi/api test",
+    "typecheck": "bun --filter '*' typecheck"
+  }
+}
