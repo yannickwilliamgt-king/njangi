@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core'
 import * as schema from './schema'
@@ -27,6 +28,7 @@ export async function createDb({ url, pgliteDir }: Options = {}): Promise<DB> {
   const { PGlite } = await import('@electric-sql/pglite')
   const { drizzle } = await import('drizzle-orm/pglite')
   const { migrate } = await import('drizzle-orm/pglite/migrator')
+  if (pgliteDir) mkdirSync(pgliteDir, { recursive: true })
   const db = drizzle(new PGlite(pgliteDir), { schema })
   await migrate(db, { migrationsFolder })
   return db as unknown as DB
