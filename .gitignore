@@ -10,3 +10,6 @@ dist/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Supports de formation personnels (jamais publiés)
+docs/
